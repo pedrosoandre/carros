@@ -36,11 +36,29 @@ problemas, e nenhum deles é sobre modelagem:
    `g10m0`), então não existe regra genérica. Este é o problema que a biblioteca
    realmente resolve (ver [Pintura](#pintura)).
 
+### O que existe lá fora, e por que não resolve
+
+Levantamento feito em agosto de 2026, em npm, GitHub e marketplaces. Existe
+muito carro 3D gratuito — o que não existe é catálogo consultável em código:
+
+| Alternativa | O que é | O que falta |
+|---|---|---|
+| [Car Kit do Kenney](https://eclair-assets.itch.io/car-kit-glb-pack-50-free-cc0-3d-models) | 50 carros GLB em CC0 | genéricos e estilizados: não existe Opala, Onix ou Del Rey |
+| [Cars Bundle do Quaternius](https://poly.pizza/bundle/Cars-Bundle-FE5IWe6OMk) | 8 carros CC0, FBX + GLB | mesma coisa, em escala menor |
+| [poly.pizza](https://poly.pizza/) | 10.600 modelos com busca e API | buscador de download, low-poly genérico; sem marca/modelo/ano |
+| [ToxSam/open-source-3D-assets](https://github.com/toxsam/open-source-3D-assets) | 991 GLB CC0 em registro JSON | é a estrutura mais parecida, mas o acervo é de props de metaverso |
+| [Pack Carros Antigos Brasileiros](https://www.turbosquid.com/3d-models/pack-carros-antigos-brasileiros-3d-model-1629776) | pack pago com Kombi, Gol, Parati, 147 | pago, em FBX/Blender: asset de modelagem, não de web |
+| [Coleção CARROS BRASILEIROS](https://sketchfab.com/bobnottoys/collections/carros-brasileiros-23b2f6de631b4a2ebc21d22c8c2d9ae1) | 15 carros nacionais no Sketchfab | lista de favoritos: licença não uniforme, parte nem é baixável |
+| [bmwcarit/digital-car-3d](https://github.com/bmwcarit/digital-car-3d) | um X5 publicado pela própria BMW em CC BY | um carro, uma marca |
+
+Nenhum deles é um pacote que você instala e consulta por código, e em nenhum
+existe o mapa de qual material é a lataria. É essa a lacuna que esta biblioteca
+ocupa — não a de "carro 3D de graça", que está bem servida.
+
 ## Instalação
 
-> **Repositório privado.** O pacote não está no npm e não há CDN público —
-> jsDelivr e unpkg só servem repositórios públicos. A instalação é feita
-> diretamente do Git ou por caminho local.
+> **O pacote não está publicado no npm.** O repositório é público, então a
+> instalação é feita direto do GitHub — sem chave SSH, sem token.
 
 A biblioteca tem duas partes que se instalam de formas diferentes, e entender
 isso evita a maior parte dos problemas:
@@ -57,11 +75,11 @@ web como arquivo estático, não importados como módulo.
 ### 1. Instale o pacote
 
 ```bash
-# via SSH (recomendado — requer sua chave configurada no GitHub)
-npm install git+ssh://git@github.com/pedrosoandre/carros.git
+# recomendado
+npm install github:pedrosoandre/carros
 
-# via HTTPS com Personal Access Token
-npm install git+https://<TOKEN>@github.com/pedrosoandre/carros.git
+# equivalente, forma longa
+npm install git+https://github.com/pedrosoandre/carros.git
 
 # ou, se já tem o repositório clonado ao lado do projeto
 npm install ../carros
@@ -71,7 +89,7 @@ Fixe uma versão em produção, para que uma mudança no catálogo não entre se
 você querer:
 
 ```bash
-npm install git+ssh://git@github.com/pedrosoandre/carros.git#v1.0.0
+npm install github:pedrosoandre/carros#v1.1.0
 ```
 
 ### 2. Copie os modelos para a pasta pública
@@ -138,20 +156,19 @@ modelUrl(car, "https://assets.suaempresa.com/carros");
 ```
 
 <details>
-<summary>O que muda se a biblioteca for aberta</summary>
+<summary>Servindo pelo jsDelivr, sem bucket</summary>
 
-Os 2,1 GB passariam a poder ser servidos pelo jsDelivr direto do GitHub, sem
-bucket nem custo de banda, e o passo 2 se tornaria opcional:
+Como o repositório é público, o jsDelivr consegue servir os `.glb` direto do
+GitHub, sem bucket nem custo de banda — o que torna o passo 2 opcional:
 
 ```
-https://cdn.jsdelivr.net/gh/pedrosoandre/carros@v1.0.0/assets/fiat-uno.glb
+https://cdn.jsdelivr.net/gh/pedrosoandre/carros@v1.1.0/assets/fiat-uno.glb
 ```
 
-Duas coisas a decidir **antes** de abrir: (1) a obrigação de crédito CC BY passa
-a valer para todo mundo que consumir, então os créditos precisam estar visíveis
-e fáceis de cumprir — `allCredits()` já resolve isso; (2) publicar um catálogo de
-carros por marca convida contato de fabricante, então vale revisar a nota de
-marcas no fim deste arquivo com olhar jurídico.
+Duas ressalvas antes de depender disso em produção: o jsDelivr impõe limite de
+tamanho por arquivo servido a partir do GitHub — confira os modelos maiores
+antes — e a obrigação de crédito CC BY vale para todo mundo que consumir, então
+mantenha os créditos visíveis (`allCredits()` resolve).
 
 </details>
 
